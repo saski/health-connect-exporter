@@ -23,34 +23,30 @@ credentials, API keys, or device exports belong in this repository.
 
 The Android companion has passed a physical-device foreground-read smoke test,
 an end-to-end real-data export check, and a clean local Android Studio build.
-After the user selects
-the `Health context` Drive folder with Android's system picker, the app can
-write or replace that date's Markdown summary; ChatGPT Health can then read
-the file and retain provenance and gaps. Opt-in previous-day background export
-is implemented and validated on the physical device. The app still has no
-Internet permission, OAuth credentials, or broad Drive access. Comprehensive
-Health Connect coverage compiles and passes its unit tests both locally and in
-GitHub CI; Fit workouts and Zepp/Amazfit records have been observed on-device.
+Previous-day background export and a ChatGPT Health read were verified with the
+earlier per-day export format. The current contract uses one Markdown history
+in the `Health context` Drive folder, with one updatable row per local date,
+newest first. The history includes the coach's review and paired blood pressure
+readings when available. The [OpenSpec change](docs/openspec/changes/consolidate-health-context-history/)
+tracks migration and verification of the new format. The app has no Internet
+permission, OAuth credentials, or broad Drive access.
 
 ## Repository map
 
 This repository, **Health Context Pipeline**, owns the cross-platform tracking
-outcome, validation evidence, daily-context contract, and conversational path.
+outcome, validation evidence, history format, and conversational path.
 The Android companion, [**Health Context Android**](https://github.com/saski/health-context-android),
 owns the on-device Health Connect availability reader and is synchronized
 through GitHub. Android Studio is its primary build and device-install
 environment; AI Studio is optional for experiments. Neither repository is a
 copy of the other.
 
-Android reports daily availability locally and can export a selected day's
-summary only after an explicit folder choice. The pipeline defines how that
-privacy-bounded artifact becomes usable in ChatGPT Health. The app does not
-upload data or retain raw health records; its optional daily worker reads the
-authorized activity, workout, sleep, body, nutrition and indicator domains and
-writes yesterday's normalized summary. Exercise sessions are included, while
-GPS routes remain excluded.
+Android reports daily availability locally and can update the history only
+after an explicit folder choice. The pipeline defines how that file becomes
+usable in ChatGPT Health. The app writes through the selected document provider.
+Its optional daily worker reads the authorized activity, workout, sleep, body,
+nutrition and indicator domains and updates yesterday's row. The summary
+includes exercise sessions and excludes GPS routes.
 
-For the everyday workflow, current limitations, and how to read a daily
-summary, see the Spanish [user guide](docs/guia-de-uso.md). The next
-browser-only Android validation is documented as a ready-to-paste
-[AI Studio prototype prompt](docs/ai-studio-health-connect-prototype-prompt.md).
+For the everyday workflow and how to read the history, see the
+[Spanish user guide](docs/guia-de-uso.md).

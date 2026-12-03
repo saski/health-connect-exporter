@@ -32,20 +32,20 @@ npm run start:mcp
 Do not connect it to ChatGPT or a tunnel with real health data until the
 synthetic-data evaluation and explicit privacy review are complete.
 
-## Daily context artifact
+## Legacy single-day Markdown generator
 
-The current leading conversational path is a daily Markdown artifact placed in
-the dedicated connected Drive folder. The generator is local-only: it does not
-read Health Connect, access Drive, or upload any data.
+The pipeline CLI still renders the single-day format used during local
+validation. It reads a normalized JSON file and writes to a local path. Android
+owns updates to the `health-context-history.md` table used for conversation.
+The CLI has no Health Connect or Drive access.
 
 ```bash
 npm run build:daily-context -- --input path/to/normalized-day.json --output path/to/health-context.md
 ```
 
 The input must already be normalized and must include the reporting window and
-per-domain freshness, provenance, coverage, and gaps. The output makes those
-limits visible to a ChatGPT Health conversation. Do not put real records in
-repository fixtures or source control.
+per-domain freshness, provenance, coverage, and gaps. Use synthetic data in
+repository fixtures and source control.
 
 ## Phase 1: AI Studio prototype and WebUSB smoke test (completed)
 

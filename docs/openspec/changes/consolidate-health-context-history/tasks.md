@@ -10,8 +10,10 @@
 
 - [x] 2.1 Verify historical v1 and v2 parsing with synthetic snapshots,
   including a latest copy that overlaps a dated snapshot.
-- [ ] 2.2 Verify the installed app can update the selected Drive history,
-  with automatic synchronization paused.
+- [x] 2.2 Verify the installed app can update the selected Drive history
+  with automatic synchronization paused. A manual export preserved the file
+  identity and prior rows. Each blood pressure pair and timestamp matched
+  the on-device readings.
 - [x] 2.3 Verify the migrated history in Drive against the represented dates,
   confirm the original files remain recoverable, and keep sync paused.
 - [ ] 2.4 Verify that ChatGPT Health can retrieve a specific date and report
